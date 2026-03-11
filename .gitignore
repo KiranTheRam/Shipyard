@@ -1,0 +1,22 @@
+.DS_Store
+
+# Local application config
+shipyard.yaml
+
+# Go build outputs
+shipyard
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Go test and coverage artifacts
+*.test
+*.out
+coverage.out
+
+# Editor and temp files
+*.swp
+*.swo
+*~

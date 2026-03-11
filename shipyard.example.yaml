@@ -1,0 +1,38 @@
+refresh_interval: 10s
+remote_app_dir: ~/docker
+
+hosts:
+  - name: pi-alpha
+    hostname: pi-alpha
+    address: pi-alpha.local
+    tailscale_address: 100.101.102.103
+    user: pi
+    port: 22
+    key_path: ~/.ssh/id_ed25519
+    compose_command: docker compose
+
+  - name: pi-beta
+    hostname: pi-beta
+    address: pi-beta.local
+    tailscale_address: 100.101.102.104
+    user: pi
+    port: 22
+    key_path: ~/.ssh/id_ed25519
+    compose_command: docker compose
+
+  - name: pi-gamma
+    hostname: pi-gamma
+    address: pi-gamma.local
+    tailscale_address: 100.101.102.105
+    user: pi
+    port: 22
+    key_path: ~/.ssh/id_ed25519
+    compose_command: docker compose
+
+  # If you need password auth instead of SSH keys:
+  # - name: pi-password
+  #   hostname: pi-password
+  #   address: 192.168.1.42
+  #   user: pi
+  #   password_env: SHIPYARD_PI_PASSWORD
+  #   insecure_ignore_host_key: false
