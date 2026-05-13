@@ -14,16 +14,22 @@ Shipyard uses your local `ssh` and `scp` commands instead of the Docker Remote A
 
 ## Quick Start
 
-Clone the repo, then run the app from the project root:
+Clone the repo, then install the binary:
 
 ```bash
-go run .
+./install.sh
 ```
 
-If you already have a config file:
+Then launch it from anywhere:
 
 ```bash
-go run . --config shipyard.yaml
+shipyard
+```
+
+If you already have a config file in a custom location:
+
+```bash
+shipyard --config /path/to/shipyard.yaml
 ```
 
 ## Features
@@ -47,7 +53,12 @@ go run . --config shipyard.yaml
 
 ## First Run
 
-If `shipyard.yaml` does not exist, Shipyard starts in a setup wizard.
+If no config exists, Shipyard starts in a setup wizard.
+
+By default Shipyard uses:
+
+- `./shipyard.yaml` when a config exists in the current working directory
+- `~/.config/shipyard/shipyard.yaml` otherwise
 
 The wizard lets you:
 
@@ -63,20 +74,20 @@ The wizard lets you:
 Run it with:
 
 ```bash
-go run .
+shipyard
 ```
 
 To force Tailscale addresses on launch:
 
 ```bash
-go run . --tailscale
+shipyard --tailscale
 ```
 
 If you prefer to prepare a config manually, you can still copy and edit the example:
 
 ```bash
 cp shipyard.example.yaml shipyard.yaml
-go run . shipyard.yaml
+shipyard shipyard.yaml
 ```
 
 ## Config
@@ -101,16 +112,10 @@ That is usually a better choice on Raspberry Pis than `/opt/...` because it is w
 
 ## Running
 
-From the project directory:
+Install the binary:
 
 ```bash
-go run . shipyard.yaml
-```
-
-Build a binary:
-
-```bash
-go build .
+./install.sh
 ```
 
 Run tests:
